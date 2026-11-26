@@ -1,0 +1,503 @@
+/* Bewegung fuer die Startseite.
+
+   Alles in dieser Datei greift nur, wenn <html> die Klasse motion-on traegt.
+   Die setzt ein kleines Skript im <head> - und nur dann, wenn das System
+   keine reduzierte Bewegung wuenscht. Ohne JavaScript oder mit "Bewegung
+   reduzieren" sieht die Seite exakt so aus wie vorher.
+
+   Animiert werden nur translate, scale, rotate, transform, opacity und
+   filter. Nichts davon zwingt den Browser, das Layout neu zu berechnen.
+
+   translate/scale/rotate sind die einzelnen Eigenschaften, nicht transform.
+   Sie wirken zusaetzlich zu einem transform aus home.css, statt es zu
+   ueberschreiben - deshalb bleiben die schraeg gestellten Symbole im Hero
+   schraeg, waehrend sie einfliegen.
+
+   Die Einblend-Regeln stehen in :where(), haben also fast keine
+   Spezifitaet. So gewinnen die Hover-Regeln weiter unten immer, ohne dass
+   ueberall !important stehen muss. */
+
+:root{
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-io:cubic-bezier(.65,0,.35,1)
+}
+
+/* ------------------------------------------------------------------ Zeilen
+   motion.js zerlegt Ueberschriften an <br> in einzelne Zeilen. Jede Zeile
+   ist eine Maske, aus der der Text von unten hochgleitet. Das Padding
+   unten haelt Platz fuer Unterlaengen, das negative Margin gleicht es aus,
+   damit sich am Zeilenabstand nichts aendert. */
+.ml{
+  display:block;
+  overflow:hidden;
+  padding-bottom:.12em;
+  margin-bottom:-.12em
+}
+.ml-i{
+  display:block
+}
+
+/* Bis motion.js geteilt hat, die Ueberschriften kurz verstecken - sonst
+   blitzen sie einmal ungeteilt auf. Laedt das Skript nicht, nimmt das
+   Sicherheitsnetz im <head> motion-on nach 4 Sekunden wieder weg. */
+.motion-on :is(#hero-title,.section-heading h2,.about-intro h2,.closing h2):not(.is-split){
+  opacity:0
+}
+.motion-on :where([data-reveal-lines]) .ml-i{
+  translate:0 108%;
+  rotate:3deg;
+  transform-origin:0 100%;
+  transition:
+    translate 1.15s var(--ease-out) calc(var(--d,0s) + var(--i,0) * .11s),
+    rotate 1.15s var(--ease-out) calc(var(--d,0s) + var(--i,0) * .11s)
+}
+.motion-on :where([data-reveal-lines].is-in) .ml-i{
+  translate:0 0;
+  rotate:0deg
+}
+
+/* --------------------------------------------------------------- Einblenden
+   Allgemeines Einblenden beim Scrollen. */
+.motion-on :where([data-reveal]){
+  opacity:0;
+  translate:0 30px;
+  transition:
+    opacity .9s var(--ease-out) var(--d,0s),
+    translate 1.1s var(--ease-out) var(--d,0s),
+    scale 1.1s var(--ease-out) var(--d,0s)
+}
+.motion-on :where([data-reveal].is-in){
+  opacity:1;
+  translate:0 0
+}
+/* Fuer das erneute Abspielen (Filterklick, Intro-Wiederholung): ohne
+   Uebergang zurueck in den Ausgangszustand springen, dann neu einblenden. */
+.motion-on .no-t,
+.motion-on .no-t *{
+  transition:none!important
+}
+
+/* -------------------------------------------------------------- Hero-Text
+   Diese Teile bekommen ihre Startposition ueber feste Selektoren, nicht
+   ueber data-reveal - sie stehen ganz oben und waeren sonst kurz sichtbar,
+   bevor das Skript sie markiert. Gestartet wird nach dem Terminal-Intro. */
+.motion-on :where(.hero-copy>.eyebrow,.hero-description,.hero-actions,.hero-note,.intro-replay){
+  opacity:0;
+  translate:0 20px
+}
+.hero-in :where(.hero-copy>.eyebrow,.hero-description,.hero-actions,.hero-note,.intro-replay){
+  opacity:1;
+  translate:0 0;
+  transition:opacity 1s var(--ease-out) var(--d),translate 1.2s var(--ease-out) var(--d)
+}
+.hero-copy>.eyebrow{--d:0s}
+.hero-description{--d:.48s}
+.hero-actions{--d:.6s}
+.hero-note{--d:.72s}
+.intro-replay{--d:.84s}
+
+/* ------------------------------------------------------------- Hero-Grafik
+   Logo, Schein, Raster, Bahnen, Symbole, Musikkarte - jedes Teil mit eigenem
+   Einsatz, damit sich die Grafik aufbaut statt einfach da zu sein. */
+.motion-on .brand-aura{
+  opacity:0;
+  scale:.55
+}
+.motion-on .brand-grid{
+  opacity:0
+}
+.motion-on .hero-brand-logo{
+  opacity:0;
+  scale:.88;
+  filter:blur(18px) drop-shadow(0 8px 25px #ad30df15)
+}
+.motion-on .art-orbit{
+  opacity:0;
+  scale:.8
+}
+.motion-on .orbit-node{
+  opacity:0;
+  scale:.3
+}
+.motion-on .brand-coordinate{
+  opacity:0;
+  letter-spacing:8px
+}
+.motion-on .floating-music{
+  opacity:0;
+  translate:56px 0
+}
+.motion-on .code-note{
+  opacity:0;
+  translate:0 10px
+}
+
+.hero-in .brand-aura{
+  opacity:1;
+  scale:1;
+  transition:opacity 1.8s var(--ease-out) .05s,scale 2.4s var(--ease-out) .05s
+}
+.hero-in .brand-grid{
+  opacity:1;
+  transition:opacity 1.8s ease .2s
+}
+.hero-in .hero-brand-logo{
+  opacity:1;
+  scale:1;
+  filter:blur(0) drop-shadow(0 8px 25px #ad30df15);
+  transition:
+    opacity 1.1s var(--ease-out) .12s,
+    scale 1.7s var(--ease-out) .12s,
+    filter 1.3s var(--ease-out) .12s
+}
+.hero-in .art-orbit{
+  opacity:1;
+  scale:1;
+  transition:opacity 1.4s ease .35s,scale 2s var(--ease-out) .35s
+}
+.hero-in .orbit-two{
+  transition-delay:.55s
+}
+.node-music{--nd:.8s}
+.node-code{--nd:.95s}
+.node-game{--nd:1.1s}
+.hero-in .orbit-node{
+  opacity:1;
+  scale:1;
+  transition:opacity .5s ease var(--nd),scale 1s var(--ease-spring) var(--nd)
+}
+.hero-in .brand-coordinate{
+  opacity:1;
+  letter-spacing:2px;
+  transition:opacity 1s ease 1.3s,letter-spacing 1.6s var(--ease-out) 1.3s
+}
+.hero-in .floating-music{
+  opacity:1;
+  translate:0 0;
+  transition:opacity .9s var(--ease-out) 1s,translate 1.3s var(--ease-out) 1s
+}
+.hero-in .code-note{
+  opacity:1;
+  translate:0 0;
+  transition:opacity .8s ease 1.45s,translate 1s var(--ease-out) 1.45s
+}
+
+/* Mausparallaxe: motion.js setzt --px/--py (je -1 bis 1) auf .hero-art,
+   weich nachgezogen. Jede Ebene bewegt sich unterschiedlich weit, das
+   ergibt Tiefe. Die Grunddrehung der Symbole aus home.css steht hinten
+   im transform und bleibt erhalten. */
+.motion-on .hero-brand-logo{
+  transform:translate3d(calc(var(--px,0) * 12px),calc(var(--py,0) * 9px),0)
+}
+.motion-on .brand-aura{
+  transform:translate3d(calc(var(--px,0) * -22px),calc(var(--py,0) * -16px),0)
+}
+.motion-on .brand-grid{
+  transform:translate3d(calc(var(--px,0) * -8px),calc(var(--py,0) * -6px),0) rotate(-12deg)
+}
+.motion-on .node-game{
+  transform:translate3d(calc(var(--px,0) * 28px),calc(var(--py,0) * 18px),0) rotate(-12deg)
+}
+.motion-on .node-code{
+  transform:translate3d(calc(var(--px,0) * 20px),calc(var(--py,0) * 24px),0) rotate(12deg)
+}
+.motion-on .node-music{
+  transform:translate3d(calc(var(--px,0) * 32px),calc(var(--py,0) * 14px),0) rotate(7deg)
+}
+
+/* ---------------------------------------------------------- Dauerbewegung
+   Leise, langsam, und angehalten, sobald der Hero aus dem Bild ist. */
+@keyframes m-spin{
+  to{rotate:360deg}
+}
+@keyframes m-float{
+  from{translate:0 0}
+  to{translate:0 -8px}
+}
+@keyframes m-eq{
+  0%,100%{scale:1 .3}
+  50%{scale:1 1}
+}
+@keyframes m-blink{
+  50%{opacity:0}
+}
+@keyframes m-breathe{
+  50%{opacity:.35}
+}
+@keyframes m-ping{
+  0%{box-shadow:0 0 0 0 #62dab470}
+  70%,100%{box-shadow:0 0 0 7px #62dab400}
+}
+@keyframes m-ring{
+  0%{box-shadow:0 0 0 0 #f2a97e66}
+  75%,100%{box-shadow:0 0 0 15px #f2a97e00}
+}
+
+.hero-in .orbit-one{
+  animation:m-spin 95s linear infinite
+}
+.hero-in .orbit-two{
+  animation:m-spin 150s linear infinite reverse
+}
+.hero-in .orbit-node{
+  animation:m-float 5.6s ease-in-out infinite alternate
+}
+.hero-in .node-code{
+  animation-duration:6.6s;
+  animation-delay:-2.2s
+}
+.hero-in .node-music{
+  animation-duration:4.9s;
+  animation-delay:-1.1s
+}
+.motion-on .equalizer i{
+  animation:m-eq 1.1s var(--ease-io) infinite
+}
+.motion-on .equalizer i:nth-child(2){
+  animation-duration:.85s;
+  animation-delay:-.3s
+}
+.motion-on .equalizer i:nth-child(3){
+  animation-duration:1.3s;
+  animation-delay:-.7s
+}
+.motion-on .equalizer i:nth-child(4){
+  animation-duration:.95s;
+  animation-delay:-.15s
+}
+.motion-on .terminal-cursor{
+  animation:m-blink 1.05s steps(1) infinite
+}
+.motion-on .status-dot{
+  animation:m-ping 2.8s var(--ease-out) infinite
+}
+.motion-on .badge-building .status-dot{
+  animation:m-breathe 2.6s ease-in-out infinite
+}
+/* Nur die Kinder anhalten - .hero-art selbst traegt die Scroll-Animation
+   weiter unten, die muss weiterlaufen. */
+.hero-away .hero-art *{
+  animation-play-state:paused!important
+}
+
+/* ---------------------------------------------------------------- Karten */
+.motion-on :where(.project-card[data-reveal]){
+  translate:0 60px;
+  scale:.96
+}
+.motion-on :where(.project-card[data-reveal].is-in){
+  translate:0 0;
+  scale:1
+}
+.motion-on .project-card{
+  position:relative;
+  transition:
+    opacity .9s var(--ease-out) var(--d,0s),
+    translate 1.2s var(--ease-out) var(--d,0s),
+    scale 1.2s var(--ease-out) var(--d,0s),
+    border-color .3s,
+    transform .25s
+}
+/* Der Inhalt des Bildfelds kommt etwas spaeter als die Karte - dadurch
+   wirkt das Bild, als laege es eine Ebene tiefer. */
+.motion-on :where(.project-card[data-reveal]) :where(.game-fan,.record,.music-visual>img,.shorts-stack,.terminal-art){
+  translate:0 34px;
+  transition:translate 1.4s var(--ease-out) calc(var(--d,0s) + .14s),rotate .9s var(--ease-out)
+}
+.motion-on :where(.project-card[data-reveal].is-in) :where(.game-fan,.record,.music-visual>img,.shorts-stack,.terminal-art){
+  translate:0 0
+}
+/* Nach dem Einblenden faellt die Verzoegerung weg - sonst wuerde z. B. die
+   Platte beim Hovern erst eine halbe Sekunde spaeter losfahren. */
+.motion-on :where(.project-card.settled) :where(.game-fan,.record,.music-visual>img,.shorts-stack,.terminal-art){
+  transition:translate .9s var(--ease-out),rotate .9s var(--ease-out)
+}
+.motion-on :where(.project-card[data-reveal]) :where(.badge,.visual-label){
+  opacity:0;
+  transition:opacity .8s ease calc(var(--d,0s) + .35s)
+}
+.motion-on :where(.project-card[data-reveal].is-in) :where(.badge,.visual-label){
+  opacity:1
+}
+
+.project-card[data-category="games"]{--glow:#91aeff}
+.project-card[data-category="music"]{--glow:#bea0ec}
+.project-card[data-category="video"]{--glow:#f2a97e}
+.project-card[data-category="tools"]{--glow:#77c8b5}
+
+/* Lichtreflex auf der Platte - ohne ihn saehe man die Drehung nicht, weil
+   die Rillen ringsum gleich aussehen. */
+.motion-on .record::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:conic-gradient(from 20deg,transparent 0 9%,#ffffff14 14%,transparent 21% 58%,#ffffff0e 63%,transparent 70%);
+  pointer-events:none
+}
+
+/* Dauerpuls am Abspielknopf - er ist das, worauf die Karte zeigen soll. */
+.motion-on .shorts-play::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  animation:m-ring 2.9s var(--ease-out) infinite
+}
+
+/* Lichtfleck und leuchtende Kante, die dem Mauszeiger folgen, dazu die
+   Neigung. Nur mit echter Maus - auf dem Handy gibt es keinen Zeiger. */
+.card-glare{
+  display:none
+}
+@media (hover:hover) and (pointer:fine){
+  .motion-on .project-card{
+    transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+    transition:
+      opacity .9s var(--ease-out) var(--d,0s),
+      translate 1.2s var(--ease-out) var(--d,0s),
+      scale 1.2s var(--ease-out) var(--d,0s),
+      border-color .4s
+  }
+  .motion-on .project-card:hover{
+    border-color:color-mix(in srgb,var(--glow) 38%,#2a2f42)
+  }
+  .motion-on .card-glare{
+    display:block;
+    position:absolute;
+    inset:0;
+    z-index:4;
+    border-radius:inherit;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .6s var(--ease-out);
+    background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--glow) 13%,transparent),transparent 46%);
+    mix-blend-mode:screen
+  }
+  .motion-on .card-glare::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    padding:1px;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--glow) 75%,transparent),transparent 62%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)
+  }
+  .motion-on .project-card:hover .card-glare{
+    opacity:1
+  }
+
+  /* Videokarte: die drei Hochformate faechern auf, der Knopf waechst. */
+  .motion-on .shorts-stack i{
+    transition:rotate .8s var(--ease-out),translate .8s var(--ease-out),scale .8s var(--ease-out),border-color .4s
+  }
+  .motion-on .project-card:hover .shorts-stack i:first-child{
+    rotate:-8deg;
+    translate:-14px -3px
+  }
+  .motion-on .project-card:hover .shorts-stack i:last-of-type{
+    rotate:8deg;
+    translate:14px -3px
+  }
+  /* home.css hebt den mittleren Rahmen beim Hover per transform an und
+     setzt dabei einen eigenen Uebergang. Beides hier ersetzen. */
+  .motion-on .project-card:hover .shorts-stack i:nth-child(2){
+    transform:none;
+    translate:0 -7px;
+    scale:1.05;
+    border-color:#a0708a;
+    transition:rotate .8s var(--ease-out),translate .8s var(--ease-out),scale .8s var(--ease-out),border-color .4s
+  }
+  .motion-on .shorts-play{
+    transition:scale .7s var(--ease-spring)
+  }
+  .motion-on .project-card:hover .shorts-play{
+    scale:1.14
+  }
+
+  /* Musikkarte: die Platte rutscht aus der Huelle und dreht sich. Sie haelt
+     an, wo sie gerade steht, statt beim Verlassen zurueckzuspringen. */
+  .motion-on .record{
+    animation:m-spin 3.4s linear infinite paused
+  }
+  .motion-on .project-card:hover .record{
+    translate:18px 0;
+    animation-play-state:running
+  }
+  .motion-on .project-card:hover .music-visual>img{
+    rotate:-3deg
+  }
+
+  /* DeepService: das schiefe Terminal richtet sich auf. */
+  .motion-on .project-card:hover .terminal-art{
+    rotate:-2.4deg
+  }
+}
+
+/* Beim Hochzaehlen alle Ziffern gleich breit, sonst zappelt der Text
+   daneben bei jedem Wechsel ein Stueck hin und her. */
+.motion-on .facts>a>strong{
+  font-variant-numeric:tabular-nums
+}
+
+/* ------------------------------------------------------------- Prinzipien */
+.motion-on :where(.principles article[data-reveal])>span{
+  opacity:0;
+  translate:-16px 0;
+  transition:opacity .8s ease calc(var(--d,0s) + .2s),translate 1s var(--ease-out) calc(var(--d,0s) + .2s)
+}
+.motion-on :where(.principles article[data-reveal].is-in)>span{
+  opacity:1;
+  translate:0 0
+}
+
+/* ------------------------------------------------------------- Schlussbild */
+.motion-on :where(.closing[data-reveal]){
+  scale:.955
+}
+.motion-on :where(.closing[data-reveal].is-in){
+  scale:1
+}
+
+/* ------------------------------------------------------------------ Kopf */
+.motion-on .site-header{
+  transition:box-shadow .5s,border-color .5s
+}
+.motion-on.is-scrolled .site-header{
+  box-shadow:0 12px 34px #0007;
+  border-bottom-color:#ffffff1c
+}
+.scroll-bar{
+  display:none
+}
+@supports (animation-timeline:scroll()){
+  .motion-on .scroll-bar{
+    display:block;
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-1px;
+    height:1px;
+    background:linear-gradient(90deg,#8eabff,#ac91f2 50%,#f2a97e);
+    transform-origin:0 50%;
+    animation:m-grow linear both;
+    animation-timeline:scroll(root)
+  }
+  @keyframes m-grow{
+    from{scale:0 1}
+    to{scale:1 1}
+  }
+
+  /* Beim Wegscrollen bleibt die Hero-Grafik etwas zurueck und verblasst. */
+  .motion-on .hero-art{
+    animation:m-drift linear both;
+    animation-timeline:view();
+    animation-range:exit 0% exit 100%
+  }
+  @keyframes m-drift{
+    to{translate:0 -70px;opacity:.25}
+  }
+}

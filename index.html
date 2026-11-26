@@ -14,8 +14,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <!-- Bewegung nur, wenn das System nicht "reduzieren" wuenscht. Steht im
+       <head>, damit die Startpositionen gelten, bevor das erste Bild gemalt
+       wird. Kommt motion.js nicht durch, macht das Sicherheitsnetz die Seite
+       nach 4 Sekunden normal sichtbar. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion-on');
+      setTimeout(function () {
+        if (!window.__motion) document.documentElement.classList.remove('motion-on');
+      }, 4000);
+    }
+  </script>
   <link rel="stylesheet" href="/assets/css/home.css" />
+  <link rel="stylesheet" href="/assets/css/motion.css" />
   <script src="/assets/js/home.js" defer></script>
+  <script src="/assets/js/motion.js" defer></script>
   <title>DeepScheitern — Gute Ideen. Offenes Ende.</title>
 </head>
 <body>

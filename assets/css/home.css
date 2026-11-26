@@ -338,7 +338,11 @@ h1{
   margin:0;
   font-weight:700
 }
-h1>span{
+/* motion.js legt um jede Zeile der Ueberschrift eine Maske (.ml > .ml-i).
+   Die Maske darf den Verlauf nicht erben, der Verlauf-Span selbst muss ihn
+   auch eine Ebene tiefer behalten. */
+h1>span:not(.ml),
+h1 .ml-i>span{
   background:linear-gradient(100deg,#8eabff 5%,#ac91f2 55%,#e1a0d6);
   -webkit-background-clip:text;
   background-clip:text;
