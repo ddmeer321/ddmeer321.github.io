@@ -261,6 +261,10 @@ img{
   padding-left:25px;
   border-left:1px solid var(--line)
 }
+.main-nav .nav-github+.nav-github{
+  padding-left:14px;
+  border-left:0
+}
 .button{
   display:inline-flex;
   justify-content:center;
@@ -847,6 +851,9 @@ h2{
 .mint{
   color:#77c8b5
 }
+.coral{
+  color:#f2a97e
+}
 .project-body h3{
   font-size:21px;
   letter-spacing:-.5px;
@@ -883,6 +890,62 @@ h2{
 }
 .service-visual{
   background:radial-gradient(ellipse at 60% 80%,#24413a35,transparent 75%),#111a20
+}
+.video-visual{
+  background:radial-gradient(ellipse at 42% 24%,#3c222d55,transparent 72%),#15101a
+}
+.shorts-stack{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px
+}
+.shorts-stack i{
+  width:46px;
+  height:82px;
+  border:1px solid #4a3340;
+  border-radius:7px;
+  background:linear-gradient(160deg,#251a24,#17121c)
+}
+.shorts-stack i:first-child{
+  transform:rotate(-7deg) translateY(7px)
+}
+.shorts-stack i:last-of-type{
+  transform:rotate(7deg) translateY(7px)
+}
+.shorts-stack i:nth-child(2){
+  width:55px;
+  height:97px;
+  border-color:#6d4a5c;
+  box-shadow:0 10px 26px #00000088
+}
+.shorts-play{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#f2a97e;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.shorts-play::after{
+  content:"";
+  border-left:11px solid #15101a;
+  border-top:7px solid transparent;
+  border-bottom:7px solid transparent;
+  margin-left:3px
+}
+@media (prefers-reduced-motion:no-preference){
+  .project-card:hover .shorts-stack i:nth-child(2){
+    transition:transform .2s;
+    transform:translateY(-3px)
+  }
 }
 .badge-building{
   color:#d6bf91
