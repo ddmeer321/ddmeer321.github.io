@@ -1,0 +1,125 @@
+/* DeepScheitern — Cinematic 3D. Eine durchgehende Kamerafahrt; die Texte
+   liegen als Ebenen darueber und werden vom Scrollfortschritt ein- und
+   ausgeblendet. Ohne WebGL bleibt eine lesbare Seite uebrig. */
+:root {
+  --bg: #050505;
+  --bg2: #101010;
+  --fg: #f5f5f5;
+  --fg2: #888888;
+  --pink: #ff2d95;
+  --gruen: #38ff9c;
+  --linie: rgba(245, 245, 245, .14);
+  --display: "Space Grotesk", "Archivo", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-family: var(--display); min-width: 300px; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: fixed; z-index: 30; inset: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(22px + env(safe-area-inset-top,0px)) max(22px, env(safe-area-inset-right,0px)) 0 max(22px, env(safe-area-inset-left,0px));
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+  mix-blend-mode: difference;
+}
+.nav b { font-weight: 500; }
+.nav-rechts { display: flex; gap: 22px; color: var(--fg2); }
+.nav-rechts a { transition: color .2s; }
+.nav-rechts a:hover, .nav-rechts a.aktiv { color: var(--fg); }
+@media (max-width: 640px) { .nav-rechts { gap: 14px; } }
+
+.fortschritt {
+  position: fixed; z-index: 30; left: 0; top: 0; height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--pink), var(--gruen)); transition: width .1s linear;
+}
+
+/* ---------- Szenentexte ---------- */
+.buehne { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.szene {
+  position: absolute; inset: 0; display: grid; align-content: center;
+  /* minmax(0,1fr) statt des voreingestellten auto: sonst bekommen
+     Grid-Elemente min-width:auto, messen sich an ihrem max-content und
+     laufen auf schmalen Schirmen unsichtbar ueber den Rand hinaus. */
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 max(28px, env(safe-area-inset-left,0px));
+  opacity: 0; transition: opacity .45s ease;
+}
+.szene.an { opacity: 1; }
+.szene > * { pointer-events: auto; }
+
+.titan {
+  margin: 0; font-weight: 700; line-height: .86; letter-spacing: -.045em;
+  /* 13vw statt 15: bei 390px Schirmbreite passt sonst das laengste
+     Wort (SCHEITERN.) nicht mehr zwischen die Raender. */
+  font-size: clamp(2.4rem, 13vw, 13rem); text-transform: uppercase;
+}
+.titan .zeile { display: block; overflow: hidden; }
+.titan .zeile span { display: block; transform: translateY(104%); }
+.szene.an .titan .zeile span { transform: none; transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.szene.an .titan .zeile:nth-child(2) span { transition-delay: .09s; }
+.titan em { font-style: normal; color: var(--fg2); }
+
+.unter {
+  margin: 22px 0 0; font-family: var(--mono); font-size: .76rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--fg2);
+}
+.gross { font-size: clamp(2rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -.035em; line-height: .96; margin: 0; }
+.fliess { margin: 26px 0 0; max-width: 42ch; color: var(--fg2); font-size: 1rem; line-height: 1.65; }
+.marke { font-family: var(--mono); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--fg2); }
+.akzent { color: var(--pink); }
+
+.knopf {
+  margin-top: 34px; justify-self: start; display: inline-flex; align-items: center; gap: 12px;
+  padding: 15px 28px; border: 1px solid var(--linie); border-radius: 2px;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  background: none; color: var(--fg); cursor: pointer; transition: border-color .25s, color .25s;
+}
+.knopf:hover { border-color: var(--gruen); color: var(--gruen); }
+
+/* ---------- Projektkarten ---------- */
+.projekte { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  min-width: 0; max-width: 1080px; margin-top: 34px; }
+.projekt { border-top: 1px solid var(--linie); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+.projekt h3 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.projekt p { margin: 0; color: var(--fg2); font-size: .88rem; }
+.projekt .hin { font-family: var(--mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gruen); }
+
+/* ---------- Scrollstrecke ---------- */
+.strecke { position: relative; z-index: 1; }
+.strecke div { height: 100svh; }
+
+/* ---------- Zeiger ---------- */
+.zeiger { position: fixed; z-index: 40; top: 0; left: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  border: 1px solid var(--fg); border-radius: 50%; pointer-events: none; mix-blend-mode: difference;
+  transition: width .2s, height .2s, margin .2s; }
+.zeiger.weit { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+@media (hover: none) { .zeiger { display: none; } }
+
+.hinweis { position: fixed; z-index: 30; left: 50%; translate: -50% 0;
+  bottom: calc(22px + env(safe-area-inset-bottom,0px));
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--fg2); transition: opacity .4s; }
+.hinweis.weg { opacity: 0; }
+
+.fuss { position: fixed; z-index: 30; right: max(22px, env(safe-area-inset-right,0px));
+  bottom: calc(22px + env(safe-area-inset-bottom,0px)); display: flex; gap: 16px;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg2); }
+.fuss a:hover { color: var(--fg); }
+@media (max-width: 760px) { .fuss { display: none; } }
+
+:focus-visible { outline: 1px solid var(--gruen); outline-offset: 3px; }
+
+/* ---------- Ohne WebGL: alles untereinander und lesbar ---------- */
+.kein-gl .buehne { position: static; }
+.kein-gl .szene { position: static; opacity: 1; min-height: auto; padding-block: 90px; }
+.kein-gl .titan .zeile span { transform: none; }
+.kein-gl .strecke, .kein-gl .hinweis, .kein-gl .zeiger, .kein-gl #gl { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .szene, .titan .zeile span, .zeiger { transition: none; }
+}
