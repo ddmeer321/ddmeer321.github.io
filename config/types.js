@@ -15,6 +15,7 @@ export const GAME_TYPES = {
   clicker: { label: "Clicker" },
   action: { label: "Kampfspiel" },
   puzzle: { label: "Puzzle" },
+  rpg: { label: "Rollenspiel" },
 };
 
 // hasOwnProperty statt GAME_TYPES[id], damit geerbte Object-Eigenschaften

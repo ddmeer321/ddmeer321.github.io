@@ -18,6 +18,7 @@ export const PUBLIC_GAME_CONFIGS = [
   "games/cursor-clicker/config.json",
   "games/reaction/config.json",
   "games/arcade-casino/config.json",
+  "games/lets-fry/config.json",
 ];
 
 async function fetchGameConfig(path) {
