@@ -1,0 +1,455 @@
+/* Let's Fry – Infoseite. Farben und Schriften wie im Spiel. */
+:root {
+  --ink: #1c1428;
+  --nacht: #1b1030;
+  --panel: #2c1b4a;
+  --panel2: #3d2766;
+  --gold: #ffcf3a;
+  --gold2: #f09a1a;
+  --creme: #fff3d6;
+  --matt: #b8a9d6;
+  --rot: #ff4d5a;
+  --display: 'Lilita One', 'Trebuchet MS', sans-serif;
+  --text: 'Nunito', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 0%, rgba(255, 150, 60, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 30%, rgba(120, 80, 220, 0.25), transparent 70%),
+    var(--nacht);
+  color: var(--creme);
+  font: 17px/1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+}
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+}
+
+/* ---------- header ---------- */
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px max(16px, env(safe-area-inset-left));
+  background: rgba(27, 16, 48, 0.86);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 220, 140, 0.15);
+}
+.zurueck {
+  color: var(--matt);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.kopf nav {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+}
+.kopf nav a {
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--matt);
+}
+.kopf nav a:hover,
+.zurueck:hover {
+  color: var(--creme);
+}
+
+/* ---------- buttons (same feel as in the game) ---------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff09a, var(--gold) 45%, var(--gold2));
+  color: var(--ink);
+  font: 1.25rem var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 -4px 0 rgba(140, 60, 0, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 5px 0 var(--ink);
+  transition: transform 0.1s;
+}
+.knopf:hover {
+  transform: translateY(-2px);
+}
+.knopf:active {
+  transform: translateY(3px);
+}
+.knopf:focus-visible {
+  outline: 3px dashed var(--creme);
+  outline-offset: 4px;
+}
+.knopf-hell {
+  background: linear-gradient(180deg, #7a5ab8, #4a3080);
+  color: var(--creme);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 5px 0 var(--ink);
+}
+.knopf-klein {
+  padding: 6px 16px 8px;
+  font-size: 1rem;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 -3px 0 rgba(140, 60, 0, 0.4),
+    0 3px 0 var(--ink);
+}
+.knopf.gross {
+  font-size: 1.5rem;
+  padding: 16px 34px 18px;
+}
+
+/* ---------- hero ---------- */
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.held {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 60px);
+  padding: clamp(32px, 7vh, 80px) 0 40px;
+}
+.vorzeile {
+  margin: 0 0 10px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.logo {
+  display: grid;
+  justify-items: start;
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.9;
+}
+.logo-oben {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--creme);
+  text-shadow: 0 3px 0 var(--ink);
+  margin-left: 0.4em;
+}
+.logo-haupt {
+  font-size: clamp(5rem, 13vw, 8.5rem);
+  background: linear-gradient(180deg, #fff3a0, var(--gold) 45%, #f07a1a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 var(--ink));
+  transform: rotate(-3deg);
+}
+.logo-unter {
+  margin-top: 8px;
+  padding: 6px 16px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--creme);
+  color: var(--ink);
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.einleitung {
+  max-width: 34em;
+  margin: 0 0 24px;
+  color: #e9defa;
+}
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.fakten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fakten li {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 220, 140, 0.35);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--matt);
+}
+.held-bild {
+  position: relative;
+  display: block;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 0 var(--ink),
+    0 30px 80px -20px rgba(255, 150, 40, 0.45);
+  transform: rotate(1.2deg);
+  transition: transform 0.2s;
+}
+.held-bild:hover {
+  transform: rotate(0deg) scale(1.01);
+}
+.play {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding-left: 5px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff09a, var(--gold));
+  color: var(--ink);
+  font-size: 1.6rem;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+/* ---------- numbers ---------- */
+.zahlen {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 10px 0 0;
+}
+.zahlen div {
+  display: grid;
+  padding: 16px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(74, 52, 122, 0.9), rgba(44, 27, 74, 0.9));
+  box-shadow: 0 4px 0 var(--ink);
+}
+.zahlen b {
+  font: 1.7rem var(--display);
+  color: var(--gold);
+}
+.zahlen span {
+  font-size: 0.9rem;
+  color: var(--matt);
+}
+
+/* ---------- sections ---------- */
+.abschnitt {
+  padding: clamp(50px, 9vh, 90px) 0 0;
+}
+.abschnitt > h2 {
+  margin-bottom: 26px;
+}
+.karten {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.karte {
+  padding: 20px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 5px 0 var(--ink);
+}
+.karte .nr {
+  font: 1rem var(--display);
+  color: var(--gold);
+}
+.karte h3 {
+  margin: 6px 0 8px;
+  font-size: 1.5rem;
+}
+.karte p {
+  margin: 0;
+  color: #ddd0f2;
+  font-size: 0.95rem;
+}
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 0;
+}
+.galerie figure {
+  margin: 0;
+}
+.galerie img {
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--ink);
+}
+.galerie figcaption {
+  margin-top: 10px;
+  font-weight: 800;
+  color: var(--matt);
+  font-size: 0.95rem;
+}
+.hinweise {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 30px;
+}
+.hinweise > div {
+  padding: 24px 28px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(74, 52, 122, 0.9), rgba(44, 27, 74, 0.9));
+  box-shadow: 0 5px 0 var(--ink);
+}
+.hinweise h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+.hinweise ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.hinweise li + li {
+  margin-top: 8px;
+}
+.hinweise b {
+  color: var(--gold);
+}
+.versionen {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.versionen li {
+  padding: 16px 20px;
+  border-left: 5px solid var(--gold);
+  border-radius: 6px 16px 16px 6px;
+  background: rgba(44, 27, 74, 0.8);
+}
+.versionen li + li {
+  border-left-color: var(--panel2);
+}
+.versionen b {
+  font: 1.25rem var(--display);
+  font-weight: 400;
+}
+.versionen p {
+  margin: 4px 0 0;
+  color: #ddd0f2;
+  font-size: 0.95rem;
+}
+
+/* ---------- footer ---------- */
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1180px;
+  margin: clamp(60px, 10vh, 100px) auto 0;
+  padding: 24px 16px max(30px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 220, 140, 0.15);
+  color: var(--matt);
+}
+.fuss strong {
+  font: 1.1rem var(--display);
+  font-weight: 400;
+  color: var(--creme);
+}
+.fuss nav {
+  display: flex;
+  gap: 18px;
+}
+.fuss a {
+  text-decoration: none;
+  font-weight: 800;
+}
+.fuss a:hover {
+  color: var(--creme);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .held {
+    grid-template-columns: 1fr;
+  }
+  .held-bild {
+    transform: none;
+  }
+  .zahlen,
+  .karten {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hinweise {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+  .kopf nav {
+    display: none;
+  }
+  .kopf .knopf-klein {
+    margin-left: auto;
+  }
+  .karten,
+  .galerie {
+    grid-template-columns: 1fr;
+  }
+  .zahlen b {
+    font-size: 1.35rem;
+  }
+  .knoepfe .knopf {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .held-bild,
+  .knopf {
+    transition: none;
+  }
+}
