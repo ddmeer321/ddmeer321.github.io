@@ -1,9 +1,14 @@
 // Cloudflare Turnstile fuer das Registrierungsformular.
 //
-// STAND 29.08.2026: Der Sitekey ist eingetragen, das Widget erscheint also.
-// Das Supabase-Secret `TURNSTILE_SECRET_KEY` fehlt aber noch, deshalb prueft
-// der Server das Token bisher NICHT - er nimmt jede Registrierung an, auch
-// eine ohne gueltiges Token. Erst das Secret macht die Pruefung scharf.
+// STAND 05.12.2026: Die Pruefung ist SCHARF. Getestet mit einem gefaelschten
+// Token gegen register-with-username - Antwort 400 "Sicherheitspruefung
+// fehlgeschlagen". (Bis Ende August lief sie still nicht mit, weil der Name
+// des Secrets anders geschrieben war; die Funktion liest ihn inzwischen
+// unabhaengig von Gross-/Kleinschreibung.)
+//
+// Wirkt nur, solange niemand an der Funktion vorbei registrieren kann: In
+// Supabase unter Authentication muss "Allow new users to sign up" AUS sein.
+// Die Funktion legt Konten ueber die Admin-API an und braucht das nicht.
 //
 // Der Sitekey ist oeffentlich, er gehoert in den Browser. Der SECRET KEY
 // gehoert NICHT hierher, sondern zur Edge Function `register-with-username`.
