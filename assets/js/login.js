@@ -1,5 +1,5 @@
 (function () {
-  // Ohne das Supabase-SDK (blockierendes <script> von cdn.jsdelivr.net) kann
+  // Ohne das Supabase-SDK (blockierendes <script> aus /assets/vendor/) kann
   // diese Seite nichts. Hier stand frueher nur "return" — die Folge war eine
   // Seite, die aussieht wie fertig: Man tippt Name und Passwort, drueckt auf
   // "Konto erstellen", und es passiert NICHTS. Kein Fehler, keine Meldung.
@@ -135,7 +135,9 @@
   // nach etwa 5 Sekunden in jedem Fall vorbei.
   var HIBP_TIMEOUT_MS = 5000;
   var ZXCVBN_TIMEOUT_MS = 5000;
-  var ZXCVBN_URL = "https://cdn.jsdelivr.net/npm/zxcvbn@4.4.2/dist/zxcvbn.js";
+  // Liegt auf dieser Domain statt auf jsDelivr: geprueft gegen das npm-Paket
+  // zxcvbn 4.4.2, und neben den Passwortfeldern laeuft so kein fremdes Skript.
+  var ZXCVBN_URL = "/assets/vendor/zxcvbn-4.4.2.js";
 
   // Ab dieser zxcvbn-Bewertung gilt ein Passwort als ausreichend (0-4).
   var STAERKE_OK_AB = 3;
@@ -182,7 +184,7 @@
   // es jeder Besucher der Anmeldeseite mit - ein fremdes Skript direkt neben
   // den Passwortfeldern, fuer eine Funktion, die die meisten nie ausloesen.
   //
-  // Auch hier ein Zeitlimit: Ist das CDN langsam oder blockiert, gibt es
+  // Auch hier ein Zeitlimit: Laedt die Datei langsam oder gar nicht, gibt es
   // eben keine Staerke-Einschaetzung, aber niemand wartet ewig.
   function ladeZxcvbn() {
     if (typeof window.zxcvbn === "function") return Promise.resolve(true);
