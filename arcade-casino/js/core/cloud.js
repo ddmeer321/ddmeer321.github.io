@@ -34,7 +34,9 @@ export const UPLOAD_DEBOUNCE_MS = 3000;
 /** … aber spätestens nach dieser Zeit, auch wenn ständig gespielt wird. */
 export const UPLOAD_MAX_WAIT_MS = 15000;
 
-const SDK_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+// Dieselbe gepruefte, fest versionierte Datei wie auf allen anderen Seiten -
+// nicht @2 vom CDN, das jede neue Version ungeprueft mit Sitzung ausfuehrt.
+const SDK_URL = "/assets/vendor/supabase-js-2.120.0.js";
 const SITE_SCRIPTS = ["/assets/js/supabase-client.js", "/assets/js/cloud-save.js?v=1"];
 
 /** Liegt eine Supabase-Sitzung der Spielebibliothek im Browser? (rein lokal, kein Netz) */
