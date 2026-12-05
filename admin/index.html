@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
+    <!-- Strenge Policy nur fuer die Owner-Seite: Skripte nur von dieser
+         Domain, Verbindungen nur zum eigenen Supabase-Projekt. Landet je
+         eingeschleuster Code hier, darf er weder laufen noch Daten nach
+         draussen schicken. frame-ancestors wirkt im <meta> nicht - dafuer
+         ist kein-rahmen.js da. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://hnknmdxxkmbtqluiovoe.supabase.co; connect-src https://hnknmdxxkmbtqluiovoe.supabase.co wss://hnknmdxxkmbtqluiovoe.supabase.co; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <script src="/assets/js/kein-rahmen.js"></script>
     <meta name="theme-color" content="#0b0d12" />
     <title>Admin – DeepPlay</title>
     <link rel="stylesheet" href="admin.css?v=2" />
@@ -88,7 +96,7 @@
       </main>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="/assets/vendor/supabase-js-2.120.0.js"></script>
     <script src="../assets/js/supabase-client.js?v=3"></script>
     <script src="admin.js?v=12"></script>
   </body>
