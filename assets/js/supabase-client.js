@@ -3,6 +3,9 @@
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhua25tZHh4a21idHFsdWlvdm9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3NTc4NDAsImV4cCI6MjEwMTMzMzg0MH0.4G2QHsnTYiMnHO5bE80rGF2RgMMXmPle-fAh78eCFrw";
 
   window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  // Fuer die Live-Pruefungen auf sicherheit.html, die eine eigene Verbindung
+  // ohne Sitzung brauchen. Beides ist oeffentlich und steht ohnehin hier.
+  window.DS_SUPABASE = { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY };
 
   window.invokeAuthenticatedFunction = async function (functionName, options) {
     var sessionResult = await window.supabaseClient.auth.getSession();

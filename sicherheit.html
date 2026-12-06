@@ -41,8 +41,9 @@
     <div class="team-intro">
       <p class="eyebrow">SICHERHEIT</p>
       <h1>Wir scheitern tief.<br />Nicht an deiner Sicherheit.</h1>
-      <p>Hier steht, wie dein Konto bei DeepScheitern geschützt ist, was es noch nicht gibt –
-        und wie du mir eine Lücke meldest, falls du eine findest. So wenig Fachchinesisch wie möglich.</p>
+      <p>Hier steht, wie dein Konto bei DeepScheitern geschützt ist – und weiter unten kannst du
+        es selbst nachprüfen, mit echten Anfragen an den echten Server. Dazu: was es noch nicht gibt,
+        und wie du mir eine Lücke meldest.</p>
     </div>
 
     <section class="sicher-abschnitt" aria-labelledby="t-schutz">
@@ -90,6 +91,62 @@
             einmal ab – eine offen gelassene Anmeldung allein reicht nicht, um dein Konto zu löschen.</p>
         </article>
       </div>
+    </section>
+
+    <section class="sicher-abschnitt" aria-labelledby="t-pruefen">
+      <h2 id="t-pruefen">Glaub's nicht. Prüf es selbst.</h2>
+      <p>Schreiben kann jeder. Jeder Knopf hier schickt aus deinem Browser einen echten
+        Angriff an den echten Server und zeigt dir die echte Antwort. Bestanden ist ein Test nur,
+        wenn der Server ablehnt. Keiner kann etwas anlegen, ändern oder löschen.</p>
+      <button class="button pruef-alle" id="pruef-alle" type="button">Alle Tests starten</button>
+      <ol class="pruef-liste" id="pruef-liste">
+        <li class="pruef-zeile" data-test="profile">
+          <div><h3>Fremde Profile lesen</h3><p>Fragt ohne Anmeldung die Tabelle mit allen Benutzerprofilen ab.</p></div>
+          <button class="pruef-knopf" type="button">Prüfen</button>
+          <p class="pruef-ergebnis" aria-live="polite"></p>
+        </li>
+        <li class="pruef-zeile" data-test="spielstaende">
+          <div><h3>Fremde Spielstände lesen</h3><p>Dasselbe mit den gespeicherten Spielständen.</p></div>
+          <button class="pruef-knopf" type="button">Prüfen</button>
+          <p class="pruef-ergebnis" aria-live="polite"></p>
+        </li>
+        <li class="pruef-zeile" data-test="registrierung">
+          <div><h3>An der Bot-Prüfung vorbei registrieren</h3><p>Versucht, direkt bei der Datenbank ein Konto anzulegen – ohne Formular, ohne Bot-Prüfung.</p></div>
+          <button class="pruef-knopf" type="button">Prüfen</button>
+          <p class="pruef-ergebnis" aria-live="polite"></p>
+        </li>
+        <li class="pruef-zeile" data-test="verwaltung">
+          <div><h3>Sich selbst zum Owner machen</h3><p>Ruft ohne Anmeldung die Verwaltungsfunktion auf, die Rollen vergibt.</p></div>
+          <button class="pruef-knopf" type="button">Prüfen</button>
+          <p class="pruef-ergebnis" aria-live="polite"></p>
+        </li>
+        <li class="pruef-zeile" data-test="rahmen">
+          <div><h3>Verwaltung unsichtbar einbetten</h3><p>Lädt die Verwaltungsseite in einen Rahmen, so wie es eine fremde Seite tun würde, um dir Klicks unterzuschieben (Clickjacking).</p></div>
+          <button class="pruef-knopf" type="button">Prüfen</button>
+          <div class="pruef-rahmen" id="pruef-rahmen" hidden></div>
+          <p class="pruef-ergebnis" aria-live="polite"></p>
+        </li>
+        <li class="pruef-zeile" data-test="bibliothek">
+          <div><h3>Echtheit der Anmelde-Bibliothek</h3><p>Berechnet in deinem Browser den Prüfwert der Datei auf diesem Server und vergleicht ihn mit dem des Originals bei jsDelivr. Nur bei diesem Test fragt dein Browser einen fremden Dienst.</p></div>
+          <button class="pruef-knopf" type="button">Prüfen</button>
+          <p class="pruef-ergebnis" aria-live="polite"></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sicher-abschnitt" aria-labelledby="t-logbuch">
+      <h2 id="t-logbuch">Logbuch</h2>
+      <p>Jede Änderung an der Sicherheit, mit Beleg. Die Commits sind öffentlich – jeder kann
+        nachlesen, was genau geändert wurde.</p>
+      <ol class="logbuch">
+        <li><time datetime="2026-12-06">06.12.</time><span>Konto selbst löschen, mit erneuter Passwortabfrage. Löschen klappt jetzt auch bei Konten mit Tauschhistorie.</span><span class="logbuch-beleg"><a href="https://github.com/ddmeer321/ddmeer321.github.io/commit/91f1ebe">Commit 91f1ebe</a></span></li>
+        <li><time datetime="2026-12-06">06.12.</time><span>Domain bei GitHub verifiziert, Überschreiben der Website-Historie gesperrt.</span><span class="logbuch-beleg">Einstellung bei GitHub</span></li>
+        <li><time datetime="2026-12-05">05.12.</time><span>Auch nachträglich geladene Bibliotheken liegen jetzt hier – Hinweis aus einer unabhängigen Prüfung.</span><span class="logbuch-beleg"><a href="https://github.com/ddmeer321/ddmeer321.github.io/commit/a09fca3">Commit a09fca3</a></span></li>
+        <li><time datetime="2026-12-05">05.12.</time><span>Registrierung nur noch über das Formular mit Bot-Prüfung.</span><span class="logbuch-beleg">Einstellung bei Supabase</span></li>
+        <li><time datetime="2026-12-05">05.12.</time><span>Kontaktseite ohne WhatsApp – über den Link war eine Telefonnummer sichtbar.</span><span class="logbuch-beleg"><a href="https://github.com/ddmeer321/ddmeer321.github.io/commit/741c6e9">Commit 741c6e9</a></span></li>
+        <li><time datetime="2026-12-05">05.12.</time><span>Altes Testprojekt mit offenem KI-Chat entfernt.</span><span class="logbuch-beleg"><a href="https://github.com/ddmeer321/ddmeer321.github.io/commit/271d7b8">Commit 271d7b8</a></span></li>
+        <li><time datetime="2026-12-05">05.12.</time><span>Bibliotheken für Anmeldung und Konto liegen auf dieser Domain, geprüft gegen das Original. Login, Profil und Verwaltung lassen sich nicht mehr einbetten.</span><span class="logbuch-beleg"><a href="https://github.com/ddmeer321/ddmeer321.github.io/commit/13cfe84">Commit 13cfe84</a></span></li>
+      </ol>
     </section>
 
     <section class="sicher-abschnitt" aria-labelledby="t-fehlt">
@@ -143,5 +200,8 @@
   </main>
 
   <footer class="container footer"><div><a class="brand" href="/">Deep<span class="brand-light">Scheitern</span><span class="brand-dot">.</span></a><p>Wir scheitern tief. Professionell.</p></div><nav aria-label="Weitere Links"><a href="/team.html">Team</a><a href="/kontakt.html">Kontakt</a><a href="/sicherheit.html" aria-current="page">Sicherheit</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://www.youtube.com/@DeepScheitern">YouTube ↗</a><a href="https://www.tiktok.com/@deepscheitern">TikTok ↗</a><a href="https://github.com/ddmeer321">GitHub ↗</a></nav><span class="copyright">© 2026 DeepScheitern</span></footer>
+  <script src="/assets/vendor/supabase-js-2.120.0.js"></script>
+  <script src="/assets/js/supabase-client.js"></script>
+  <script src="/assets/js/sicherheit-pruefen.js"></script>
 </body>
 </html>
