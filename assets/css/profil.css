@@ -1247,3 +1247,101 @@ body {
   .profil-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 92px); }
   .profil-sidenav-list { flex-direction: column; }
 }
+
+/* Konto loeschen - ganz unten im Bereich "Datenschutz und Privatsphaere".
+   Rot nur als Rahmen und Schrift, damit der Bereich auffaellt, ohne zu
+   schreien. #9e1f36 auf Weiss: ca. 8:1, #c42d4a als Knopf mit weisser
+   Schrift: ca. 5,5:1. */
+.profil-loeschen {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid rgba(196, 45, 74, 0.28);
+  border-radius: 14px;
+  background: rgba(196, 45, 74, 0.035);
+}
+.profil-loeschen h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #9e1f36;
+}
+.profil-loeschen .profil-setting-desc { margin: 0 0 14px; }
+.profil-loeschen-start,
+.profil-loeschen-los,
+.profil-loeschen-abbrechen {
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.profil-loeschen-start {
+  border: 1px solid #c42d4a;
+  background: #fff;
+  color: #9e1f36;
+}
+.profil-loeschen-start:hover { background: rgba(196, 45, 74, 0.06); }
+.profil-loeschen-los {
+  border: 1px solid #c42d4a;
+  background: #c42d4a;
+  color: #fff;
+}
+.profil-loeschen-los:disabled { opacity: 0.45; cursor: not-allowed; }
+.profil-loeschen-abbrechen {
+  border: 1px solid var(--card-border);
+  background: #fff;
+  color: var(--ink);
+}
+.profil-loeschen-abbrechen:disabled { opacity: 0.5; cursor: not-allowed; }
+.profil-loeschen-form {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+}
+/* display:grid wuerde das hidden-Attribut sonst ueberstimmen. */
+.profil-loeschen-form[hidden],
+.profil-loeschen-start[hidden] { display: none; }
+.profil-loeschen-form label {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.profil-loeschen-form input {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.profil-loeschen-form input:focus-visible {
+  outline: 2px solid #c42d4a;
+  outline-offset: 1px;
+}
+.profil-loeschen-meldung {
+  min-height: 1.2em;
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: #9e1f36;
+}
+.profil-loeschen-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Seit "Konto löschen" dazukam, ist dieser Bereich höher als eine
+   Bildschirmhöhe. Ohne eigenes Scrollen lief der Inhalt über die Fußzeile,
+   und die fing die Klicks auf "Endgültig löschen" ab - im Test gefunden.
+   Die Übersicht bleibt wie gehabt auf eine Bildschirmhöhe ausgelegt. */
+#profil-panel-datenschutz {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Gleiches Problem wie bei .profil-panel oben: .profil-layout setzt
+   display:grid und schlaegt damit das hidden-Attribut. Sichtbar wurde das
+   nach dem Konto-Loeschen (Profil blieb stehen) - und schon vorher beim
+   Laden, wo das leere Raster kurz zu sehen war. */
+.profil-app[hidden] { display: none; }

@@ -8,7 +8,7 @@
     <script src="/assets/js/kein-rahmen.js"></script>
     <link rel="stylesheet" href="assets/css/library.css?v=5" />
     <link rel="stylesheet" href="assets/css/auth.css?v=2" />
-    <link rel="stylesheet" href="assets/css/profil.css?v=10" />
+    <link rel="stylesheet" href="assets/css/profil.css?v=11" />
     <title>Mein Profil – DeepPlay</title>
   </head>
   <body>
@@ -29,6 +29,11 @@
       <div id="profil-no-session" class="profil-no-session" hidden>
         <p>Du bist nicht angemeldet.</p>
         <a class="mini-btn" href="/login.html">Zum Login</a>
+      </div>
+
+      <div id="profil-geloescht" class="profil-no-session" hidden>
+        <p>Dein Konto ist gelöscht. Danke, dass du da warst.</p>
+        <a class="mini-btn" href="/deepplay/">Zur Spielebibliothek</a>
       </div>
 
       <div id="profil-app" class="profil-app profil-layout" hidden>
@@ -290,6 +295,35 @@
             <a class="profil-link-row" href="/impressum.html">
               Impressum ansehen <span aria-hidden="true">→</span>
             </a>
+
+            <!-- Konto selbst loeschen. Die eigentliche Arbeit macht die Edge
+                 Function delete-own-account (Passwort-Pruefung, offene Tausche,
+                 Profilbild). Beim Owner blendet profil.js den Knopf aus. -->
+            <div class="profil-loeschen" id="profil-loeschen" role="group" aria-labelledby="profil-loeschen-titel">
+              <h3 id="profil-loeschen-titel">Konto löschen</h3>
+              <p class="profil-setting-desc">
+                Löscht dein Konto sofort und endgültig – Profil, Profilbild, Spielstände und alles
+                aus dem Cursor Clicker. Offene Tauschangebote werden abgebrochen; in der Tauschhistorie
+                anderer steht statt deines Namens „Gelöschtes Konto“. Rückgängig machen geht nicht.
+              </p>
+              <p class="profil-setting-desc" id="profil-loeschen-owner" hidden>
+                Das Owner-Konto lässt sich hier nicht löschen.
+              </p>
+              <button class="profil-loeschen-start" id="profil-loeschen-start" type="button">Konto löschen …</button>
+              <form class="profil-loeschen-form" id="profil-loeschen-form" hidden novalidate>
+                <label for="profil-loeschen-name">
+                  Zur Bestätigung deinen Benutzernamen eintippen: <strong id="profil-loeschen-soll"></strong>
+                </label>
+                <input id="profil-loeschen-name" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                <label for="profil-loeschen-passwort">Dein Passwort</label>
+                <input id="profil-loeschen-passwort" type="password" autocomplete="current-password" />
+                <p class="profil-loeschen-meldung" id="profil-loeschen-meldung" aria-live="polite"></p>
+                <div class="profil-loeschen-aktionen">
+                  <button class="profil-loeschen-abbrechen" id="profil-loeschen-abbrechen" type="button">Abbrechen</button>
+                  <button class="profil-loeschen-los" id="profil-loeschen-los" type="submit" disabled>Endgültig löschen</button>
+                </div>
+              </form>
+            </div>
           </section>
         </div>
       </div>
@@ -316,6 +350,6 @@
     <script src="assets/js/biti-figure-data.js"></script>
     <script src="assets/js/biti-figure-2d.js"></script>
     <script src="assets/js/biti-figure-3d.js"></script>
-    <script src="assets/js/profil.js?v=11"></script>
+    <script src="assets/js/profil.js?v=12"></script>
   </body>
 </html>

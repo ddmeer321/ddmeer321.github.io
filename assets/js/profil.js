@@ -208,6 +208,82 @@
     });
   }
 
+  // Konto selbst loeschen (Edge Function delete-own-account). Der Knopf wird
+  // erst scharf, wenn der Benutzername stimmt und ein Passwort drinsteht -
+  // ein Fehlklick allein loescht nichts. Das Passwort prueft der Server.
+  function setupKontoLoeschen(role) {
+    var start = document.getElementById("profil-loeschen-start");
+    var form = document.getElementById("profil-loeschen-form");
+    if (!start || !form) return;
+    var soll = document.getElementById("profil-loeschen-soll");
+    var nameInput = document.getElementById("profil-loeschen-name");
+    var pwInput = document.getElementById("profil-loeschen-passwort");
+    var meldung = document.getElementById("profil-loeschen-meldung");
+    var abbrechen = document.getElementById("profil-loeschen-abbrechen");
+    var los = document.getElementById("profil-loeschen-los");
+
+    if (role === "owner") {
+      start.hidden = true;
+      document.getElementById("profil-loeschen-owner").hidden = false;
+      return;
+    }
+
+    // Der Name kann sich ueber den Editor oben geaendert haben - deshalb
+    // jedes Mal frisch aus der Anzeige lesen, nicht beim Laden merken.
+    function aktuellerName() {
+      return (document.getElementById("profil-name").textContent || "").trim();
+    }
+    function pruefen() {
+      var nameStimmt = nameInput.value.trim().toLowerCase() === aktuellerName().toLowerCase();
+      los.disabled = !(nameStimmt && pwInput.value.length > 0);
+    }
+
+    start.addEventListener("click", function () {
+      soll.textContent = aktuellerName();
+      nameInput.value = "";
+      pwInput.value = "";
+      meldung.textContent = "";
+      form.hidden = false;
+      start.hidden = true;
+      pruefen();
+      nameInput.focus();
+    });
+    abbrechen.addEventListener("click", function () {
+      pwInput.value = "";
+      form.hidden = true;
+      start.hidden = false;
+      start.focus();
+    });
+    nameInput.addEventListener("input", pruefen);
+    pwInput.addEventListener("input", pruefen);
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (los.disabled) return;
+      los.disabled = true;
+      abbrechen.disabled = true;
+      meldung.textContent = "Wird gelöscht …";
+
+      var res = await window.invokeAuthenticatedFunction("delete-own-account", {
+        body: { password: pwInput.value },
+      });
+      if (res.error || !res.data || !res.data.ok) {
+        meldung.textContent = (res.data && res.data.error) || "Das hat nicht geklappt. Bitte versuch es noch einmal.";
+        abbrechen.disabled = false;
+        pwInput.value = "";
+        pruefen();
+        pwInput.focus();
+        return;
+      }
+
+      pwInput.value = "";
+      // Die Sitzung gibt es auf dem Server nicht mehr; nur noch lokal aufraeumen.
+      try { await sb.auth.signOut({ scope: "local" }); } catch (e) { /* egal */ }
+      document.getElementById("profil-app").hidden = true;
+      document.getElementById("profil-geloescht").hidden = false;
+    });
+  }
+
   // Lokaler UI-Prototyp: Bis es ein serverseitiges status_text-Feld gibt,
   // bleibt der Status pro Account in diesem Browser gespeichert.
   function setupStatusEditor(userId) {
@@ -833,6 +909,7 @@
 
     setupPanelSwitching();
     setupLogout();
+    setupKontoLoeschen(profile.role);
   }
 
   render();
