@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="Wie DeepScheitern dein Konto schützt, was es noch nicht gibt – und wie du eine Sicherheitslücke meldest." />
+  <meta name="description" content="Wie DeepScheitern dein Konto schützt – unabhängig geprüft und mit Befehlen zum Selbst-Nachprüfen. Dazu: was es noch nicht gibt und wie du eine Lücke meldest." />
   <meta name="theme-color" content="#080b14" />
   <link rel="canonical" href="https://deepscheitern.de/sicherheit.html" />
   <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" />
@@ -41,10 +41,55 @@
     <div class="team-intro">
       <p class="eyebrow">SICHERHEIT</p>
       <h1>Wir scheitern tief.<br />Nicht an deiner Sicherheit.</h1>
-      <p>Hier steht, wie dein Konto bei DeepScheitern geschützt ist – und weiter unten kannst du
-        es selbst nachprüfen, mit echten Anfragen an den echten Server. Dazu: was es noch nicht gibt,
-        und wie du mir eine Lücke meldest.</p>
+      <p>Hier musst du mir nichts glauben. Ganz oben stehen Prüfungen von Stellen, die nicht zu
+        mir gehören und deren Ergebnis ich nicht beeinflussen kann. Darunter: was ich zum Schutz deines
+        Kontos tue, und Befehle, mit denen du es auf deinem eigenen Computer nachprüfst.</p>
     </div>
+
+    <section class="sicher-abschnitt" aria-labelledby="t-aussen">
+      <h2 id="t-aussen">Von außen geprüft</h2>
+      <p>Diese Dienste gehören nicht mir. Ein Klick genügt, dann prüft ihr Server meinen und zeigt
+        dir das Ergebnis auf seiner eigenen Seite. Diese Website hat darauf keinen Einfluss – auch
+        nicht, wenn das Ergebnis schlecht ausfällt.</p>
+      <div class="wege wege-vier">
+        <article class="weg">
+          <p class="weg-art">Mozilla HTTP Observatory</p>
+          <h3>Schutzeinstellungen des Servers</h3>
+          <p>Prüft, welche Schutzregeln der Server jedem Browser mitgibt. <b>Stand 6. Dezember: Note C,
+            50 von 100.</b> Die fehlenden Punkte lassen sich auf GitHub Pages nicht einstellen. Der Umzug
+            hinter Cloudflare läuft gerade, danach steht hier das neue Ergebnis.</p>
+          <a class="button button-ruhig" href="https://developer.mozilla.org/en-US/observatory/analyze?host=deepscheitern.de" rel="noopener">Selbst prüfen
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="weg">
+          <p class="weg-art">Qualys SSL Labs</p>
+          <h3>Verschlüsselung</h3>
+          <p>Prüft, wie gut die Verbindung zwischen deinem Browser und dieser Seite verschlüsselt ist
+            und ob sich alte, unsichere Verfahren erzwingen lassen. Der Test dauert ein bis zwei
+            Minuten.</p>
+          <a class="button button-ruhig" href="https://www.ssllabs.com/ssltest/analyze.html?d=deepscheitern.de&amp;hideResults=on" rel="noopener">Selbst prüfen
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="weg">
+          <p class="weg-art">Internet.nl</p>
+          <h3>Moderne Standards</h3>
+          <p>Eine gemeinnützige Prüfstelle aus den Niederlanden. Sie testet Verschlüsselung,
+            Schutzeinstellungen und die Einträge im Adressbuch des Internets (DNS). Was dort rot ist,
+            steht unten bei „Was es noch nicht gibt“ oder ist schon in Arbeit.</p>
+          <a class="button button-ruhig" href="https://internet.nl/site/deepscheitern.de/" rel="noopener">Selbst prüfen
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="weg">
+          <p class="weg-art">GitHub</p>
+          <h3>Der ganze Code, öffentlich</h3>
+          <p>Jede Zeile dieser Website liegt offen, mit jeder Änderung seit dem ersten Tag – auch die
+            Regeln der Datenbank, wer was lesen darf. Du kannst nachlesen, ob der Code tut, was hier
+            steht.</p>
+          <a class="button button-ruhig" href="https://github.com/ddmeer321/ddmeer321.github.io" rel="noopener">Code ansehen
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
 
     <section class="sicher-abschnitt" aria-labelledby="t-schutz">
       <h2 id="t-schutz">So ist dein Konto geschützt</h2>
@@ -94,10 +139,63 @@
     </section>
 
     <section class="sicher-abschnitt" aria-labelledby="t-pruefen">
-      <h2 id="t-pruefen">Glaub's nicht. Prüf es selbst.</h2>
-      <p>Schreiben kann jeder. Jeder Knopf hier schickt aus deinem Browser einen echten
-        Angriff an den echten Server und zeigt dir die echte Antwort. Bestanden ist ein Test nur,
-        wenn der Server ablehnt. Keiner kann etwas anlegen, ändern oder löschen.</p>
+      <h2 id="t-pruefen">Prüf es selbst.</h2>
+      <p>Die Konten liegen in einer Datenbank bei Supabase, nicht auf dieser Website – die Dienste
+        oben sehen sie nicht. Deshalb hier Befehle für dein eigenes Terminal. Sie laufen auf deinem
+        Computer, ohne Code von dieser Seite, und sprechen direkt mit der echten Datenbank. Keiner
+        kann etwas anlegen, ändern oder löschen.</p>
+      <p>Auf Mac und Linux im Terminal, auf Windows in Git Bash oder WSL. In der PowerShell
+        funktionieren sie so nicht.</p>
+
+      <ol class="befehle">
+        <li>
+          <h3>Vorbereitung: Adresse und öffentlicher Schlüssel</h3>
+          <p>Der Schlüssel steht im Code dieser Website und ist absichtlich öffentlich. Er erlaubt nur
+            das, was die Regeln der Datenbank zulassen – genau das prüfen die nächsten Befehle.</p>
+          <pre class="befehl" tabindex="0"><code>U=https://hnknmdxxkmbtqluiovoe.supabase.co
+KEY=$(curl -s https://deepscheitern.de/assets/js/supabase-client.js | grep -o 'eyJ[A-Za-z0-9._-]*')</code></pre>
+        </li>
+        <li>
+          <h3>Fremde Profile lesen</h3>
+          <pre class="befehl" tabindex="0"><code>curl -s "$U/rest/v1/profiles?select=*" -H "apikey: $KEY"</code></pre>
+          <p class="befehl-erwartet">Erwartet: <code>permission denied for table profiles</code></p>
+        </li>
+        <li>
+          <h3>Fremde Spielstände lesen</h3>
+          <pre class="befehl" tabindex="0"><code>curl -s "$U/rest/v1/game_saves?select=*" -H "apikey: $KEY"</code></pre>
+          <p class="befehl-erwartet">Erwartet: <code>permission denied for table game_saves</code></p>
+        </li>
+        <li>
+          <h3>An der Bot-Prüfung vorbei registrieren</h3>
+          <pre class="befehl" tabindex="0"><code>curl -s -X POST "$U/auth/v1/signup" -H "apikey: $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"kein-gueltiges-format","password":"x"}'</code></pre>
+          <p class="befehl-erwartet">Erwartet: <code>signup_disabled</code>. Der Server lehnt grundsätzlich
+            ab, nicht erst wegen der ungültigen Adresse.</p>
+        </li>
+        <li>
+          <h3>Sich selbst zum Owner machen</h3>
+          <pre class="befehl" tabindex="0"><code>curl -s -X POST "$U/functions/v1/admin-update-role" \
+  -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"targetId":"00000000-0000-0000-0000-000000000000","newRole":"owner"}'</code></pre>
+          <p class="befehl-erwartet">Erwartet: <code>Nicht angemeldet.</code></p>
+        </li>
+        <li>
+          <h3>Echtheit der Anmelde-Bibliothek</h3>
+          <pre class="befehl" tabindex="0"><code>curl -s https://deepscheitern.de/assets/vendor/supabase-js-2.120.0.js | openssl dgst -sha256
+curl -sL https://registry.npmjs.org/@supabase/supabase-js/-/supabase-js-2.120.0.tgz \
+  | tar -xzO package/dist/umd/supabase.js | openssl dgst -sha256</code></pre>
+          <p class="befehl-erwartet">Erwartet: zweimal derselbe Wert. Die erste Zeile liest die Datei von
+            dieser Website, die zweite das Original direkt aus dem offiziellen Paketverzeichnis.</p>
+        </li>
+      </ol>
+
+      <details class="schnelltest">
+        <summary>Lieber ohne Terminal? Schnelltest im Browser</summary>
+        <p>Bequemer, aber: Diese Knöpfe laufen mit Code von dieser Website. Als Beweis zählen die
+          Befehle oben. Dafür kann nur der Browser zeigen, ob sich die Verwaltung unsichtbar in fremde
+          Seiten einbetten lässt.</p>
       <button class="button pruef-alle" id="pruef-alle" type="button">Alle Tests starten</button>
       <ol class="pruef-liste" id="pruef-liste">
         <li class="pruef-zeile" data-test="profile">
@@ -132,6 +230,7 @@
           <p class="pruef-ergebnis" aria-live="polite"></p>
         </li>
       </ol>
+      </details>
     </section>
 
     <section class="sicher-abschnitt" aria-labelledby="t-logbuch">
@@ -155,9 +254,10 @@
       <ul class="sicher-liste">
         <li><strong>Keine Zwei-Faktor-Anmeldung.</strong> Dein Konto hängt an deinem Passwort.
           Nimm deshalb eins, das du nirgendwo sonst benutzt – am besten aus einem Passwortmanager.</li>
-        <li><strong>Keine eigenen Server-Einstellungen.</strong> Die Seite läuft auf GitHub Pages,
-          und dort lassen sich manche Schutzmechanismen nicht auf dem Server einstellen. Einiges ist
-          deshalb im Seitencode nachgerüstet. Das wirkt, ist aber nicht ganz so stark.</li>
+        <li><strong>Noch keine eigenen Server-Einstellungen.</strong> Die Seite läuft auf GitHub Pages,
+          und dort lassen sich manche Schutzregeln nicht auf dem Server einstellen. Einiges ist deshalb
+          im Seitencode nachgerüstet; das wirkt, ist aber schwächer – daher das C bei Mozilla. Der
+          Umzug hinter Cloudflare, wo sich das einstellen lässt, läuft.</li>
         <li><strong>Kein professioneller Sicherheitstest.</strong> Geprüft habe ich die Seite im
           Dezember 2026 selbst, mit Hilfe von KI, dazu kam eine unabhängige zweite Prüfung. Was dabei
           gefunden wurde, ist behoben. Einen Test durch ein Sicherheitsunternehmen ersetzt das nicht.</li>
