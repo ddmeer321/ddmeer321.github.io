@@ -1121,7 +1121,8 @@ h2{
 }
 .footer nav{
   display:flex;
-  gap:23px;
+  flex-wrap:wrap;
+  gap:12px 23px;
   font-size:10px;
   color:#a3acc0
 }
@@ -1779,8 +1780,10 @@ h2{
   .footer>div{
     width:100%
   }
+  /* Umbruch statt Querscrollen: ab acht Links (seit der Sicherheitsseite)
+     passte die Reihe auf 390 px nicht mehr. */
   .footer nav{
-    gap:25px;
+    gap:14px 25px;
     font-size:11px
   }
   .copyright{

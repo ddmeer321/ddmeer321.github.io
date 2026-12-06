@@ -1,0 +1,9 @@
+# Sicherheitsluecke gefunden? Bitte direkt melden, nicht oeffentlich.
+# Regeln und Zusagen: https://deepscheitern.de/sicherheit.html
+#
+# Expires laeuft nach RFC 9116 hoechstens ein Jahr - vor Ablauf erneuern.
+Contact: mailto:neonbotarena@outlook.de
+Expires: 2027-06-06T00:00:00.000Z
+Preferred-Languages: de, en
+Policy: https://deepscheitern.de/sicherheit.html
+Canonical: https://deepscheitern.de/.well-known/security.txt

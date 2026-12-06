@@ -170,3 +170,65 @@
   color: var(--text);
   word-break: break-all;
 }
+
+
+/* Sicherheitsseite. Kacheln und Meldebox kommen von .wege/.weg und
+   .kontakt oben - die Seite soll wie Team und Kontakt aussehen, nicht wie
+   ein Fremdkoerper. */
+.sicher-abschnitt {
+  margin: clamp(48px, 7vh, 80px) 0 0;
+}
+.sicher-abschnitt > h2 {
+  font-size: clamp(1.4rem, 3.6vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+.sicher-abschnitt > p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 640px;
+}
+.sicher-abschnitt > .wege {
+  margin-top: 24px;
+}
+.weg h3 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+.weg h3 + p {
+  margin-bottom: 0;
+}
+.sicher-liste {
+  margin: 0;
+  padding: 0 0 0 1.2em;
+  max-width: 640px;
+}
+.sicher-liste li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.sicher-liste strong {
+  color: var(--text);
+}
+.sicher-melden {
+  max-width: 720px;
+}
+.sicher-melden h3 {
+  font-size: 1rem;
+  margin: 30px 0 10px;
+}
+.team-fineprint a {
+  color: inherit;
+}
+/* Sechs Kacheln: etwas breiter als auf der Kontaktseite, damit es auf dem
+   Desktop 3 + 3 wird statt 4 + 2 mit Loch. */
+.sicher-abschnitt > .wege {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
